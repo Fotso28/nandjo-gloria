@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Icon from '../Icons.jsx'
 import Doodle from '../components/Doodle.jsx'
-import { CtaBand, Eyebrow, Gallery, Petals, SectionHead } from '../components/ui.jsx'
+import { CtaBand, Eyebrow, Founder, Gallery, Petals, SectionHead } from '../components/ui.jsx'
 import { Rich, useLang, usePageTitle } from '../i18n.jsx'
 import { FEATURE_META, GALLERY, img, ROUTES } from '../data.js'
 
@@ -127,6 +127,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Founder />
 
       {/* ---------- Cycles ---------- */}
       <section className="section cycles">

@@ -380,6 +380,59 @@ export function ContactDetails() {
           </a>
         </div>
       </li>
+      <li>
+        <span className="contact__icon bg-yellow">
+          <Icon name="clock" size={20} />
+        </span>
+        <div>
+          <strong>{c.hours}</strong>
+          {c.hoursLines.map((l) => (
+            <span key={l} className="contact__hours">
+              {l}
+            </span>
+          ))}
+        </div>
+      </li>
     </ul>
+  )
+}
+
+export function Founder() {
+  const { t } = useLang()
+  const f = t.founder
+  return (
+    <section className="section founder">
+      <div className="container">
+       <div className="founder__card founder__grid">
+        <Doodle name="book" color="coral" className="founder__book" />
+        <div className="founder__media reveal">
+          <span className="blob blob--yellow" aria-hidden="true" />
+          <img src={img('fondatrice')} alt={f.imgAlt} loading="lazy" />
+          <Doodle name="star" color="teal" className="founder__star" />
+        </div>
+        <div className="founder__copy reveal">
+          <Eyebrow dot="coral">{f.eyebrow}</Eyebrow>
+          <h2 className="title">
+            <Rich text={f.title} />
+          </h2>
+          <blockquote className="founder__quote">
+            <svg className="founder__mark" viewBox="0 0 48 40" aria-hidden="true">
+              <path
+                d="M0 40V24C0 10 7 2 20 0l2 6c-7 2-11 7-11 14h9v20zm26 0V24c0-14 7-22 20-24l2 6c-7 2-11 7-11 14h9v20z"
+                fill="currentColor"
+              />
+            </svg>
+            {f.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </blockquote>
+          <div className="founder__sign">
+            <strong>{f.name}</strong>
+            <span>{f.role}</span>
+          </div>
+        </div>
+       </div>
+      </div>
+    </section>
   )
 }

@@ -124,6 +124,16 @@ function Footer() {
           <a className="footer__line" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
             <Icon name="whatsapp" size={18} /> WhatsApp
           </a>
+          <span className="footer__line">
+            <Icon name="clock" size={18} />
+            <span>
+              {t.contact.info.hoursLines.map((l) => (
+                <span key={l} className="footer__hours">
+                  {l}
+                </span>
+              ))}
+            </span>
+          </span>
         </div>
         <p className="footer__copy">
           © {new Date().getFullYear()} Nandjo Gloria Bilingual — {t.footer.rights}

@@ -142,6 +142,19 @@ const fr = {
       imgAlt: 'Photo de groupe des élèves et du personnel',
     },
   },
+  founder: {
+    eyebrow: 'Le mot de la fondatrice',
+    title: 'Bienvenue dans la {c:famille NGB}',
+    paragraphs: [
+      'Chers parents, chers élèves,',
+      'En créant Nandjo Gloria Bilingual, j’ai voulu offrir aux enfants de Mbanga Bakoko une école où l’on apprend avec sérieux, dans la joie, et dans les deux langues officielles de notre pays.',
+      'Notre devise, Discipline, Rigueur, Réussite, guide chaque jour notre équipe. Chaque enfant a des talents : notre mission est de l’aider à les révéler, avec bienveillance et exigence.',
+      '« Gloria, la solution » : c’est notre promesse aux familles qui nous confient ce qu’elles ont de plus précieux. Merci pour votre confiance, et bienvenue chez nous.',
+    ],
+    name: 'Mme Nandjo',
+    role: 'Fondatrice de Nandjo Gloria Bilingual',
+    imgAlt: 'Mme Nandjo, fondatrice de l’école, à son bureau',
+  },
   nursery: {
     title: 'Maternelle',
     hero: {
@@ -326,6 +339,8 @@ const fr = {
       whatsappLink: 'Écrire directement à l’école',
       landmark: 'Repère',
       landmarkText: 'Derrière le manège Games Arena',
+      hours: 'Horaires',
+      hoursLines: ['Lundi, mardi, jeudi, vendredi : 7 h – 15 h', 'Mercredi : 7 h – 13 h'],
     },
     form: { title: 'Demande d’information', text: '' },
   },
@@ -514,6 +529,19 @@ const en = {
       imgAlt: 'Group photo of pupils and staff',
     },
   },
+  founder: {
+    eyebrow: 'A word from our founder',
+    title: 'Welcome to the {c:NGB family}',
+    paragraphs: [
+      'Dear parents, dear pupils,',
+      'When I founded Nandjo Gloria Bilingual, I wanted to give the children of Mbanga Bakoko a school where they learn seriously, joyfully, and in both official languages of our country.',
+      'Our motto, Discipline, Rigour, Success, guides our team every day. Every child has talents: our mission is to help them shine, with kindness and high standards.',
+      '“Gloria, the solution”: this is our promise to the families who entrust us with what they hold most dear. Thank you for your trust, and welcome.',
+    ],
+    name: 'Mrs Nandjo',
+    role: 'Founder of Nandjo Gloria Bilingual',
+    imgAlt: 'Mrs Nandjo, the school’s founder, at her desk',
+  },
   nursery: {
     title: 'Nursery',
     hero: {
@@ -698,6 +726,8 @@ const en = {
       whatsappLink: 'Message the school directly',
       landmark: 'Landmark',
       landmarkText: 'Behind the Games Arena funfair',
+      hours: 'Opening hours',
+      hoursLines: ['Monday, Tuesday, Thursday, Friday: 7 am – 3 pm', 'Wednesday: 7 am – 1 pm'],
     },
     form: { title: 'Information request', text: '' },
   },

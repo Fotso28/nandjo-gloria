@@ -1,6 +1,6 @@
 import Icon from '../Icons.jsx'
 import Doodle from '../components/Doodle.jsx'
-import { CtaBand, Eyebrow, PageHero, SectionHead } from '../components/ui.jsx'
+import { CtaBand, Eyebrow, Founder, PageHero, SectionHead } from '../components/ui.jsx'
 import { Rich, useLang, usePageTitle } from '../i18n.jsx'
 import { img } from '../data.js'
 
@@ -63,6 +63,8 @@ export default function About() {
           ))}
         </div>
       </section>
+
+      <Founder />
 
       {/* Devise */}
       <section className="section cycles">
