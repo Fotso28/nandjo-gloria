@@ -41,9 +41,31 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* La page ne dépasse jamais la largeur de l'écran (mobile, tablette, PC).
+   « hidden » seulement sur body pour les anciens navigateurs : il passe à la fenêtre
+   sans casser l'en-tête collant ; « clip » partout où il est pris en charge. */
+html,
+body {
+  max-width: 100%;
+}
+body {
+  overflow-x: hidden;
+}
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 img {
   max-width: 100%;
   display: block;
+}
+video,
+iframe,
+canvas {
+  max-width: 100%;
 }
 
 a {
@@ -766,7 +788,10 @@ p {
    ========================================================= */
 
 .section, .hero, .page-hero, .features { position: relative; }
-.section, .page-hero { overflow: clip; }
+.section, .page-hero { overflow: hidden; } /* anciens navigateurs (iOS < 16…) */
+@supports (overflow: clip) {
+  .section, .page-hero { overflow: clip; }
+}
 .section > .container, .page-hero > .container { position: relative; z-index: 1; }
 .section--cream { background: var(--cream); }
 .section--tight { padding: clamp(50px, 6vw, 80px) 0; }
@@ -851,7 +876,7 @@ p {
   gap: 48px;
   align-items: center;
 }
-.page-hero--plain .page-hero__grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+.page-hero--plain .page-hero__grid { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; }
 .page-hero--plain .hero__lead { margin-inline: auto; max-width: 52ch; }
 .page-hero--plain { padding-top: 60px; }
 .page-hero__title {
@@ -1208,7 +1233,7 @@ p {
 }
 @media (max-width: 960px) {
   .page-hero__grid,
-  .split { grid-template-columns: 1fr; gap: 40px; }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .split--reverse .split__media { order: 0; }
   .page-hero__visual { max-width: 520px; width: 100%; margin: 0 auto; }
   .page-hero__doodle { right: 6%; }
@@ -1227,12 +1252,12 @@ p {
   .header__tools { gap: 6px; }
   .lang button { padding: 6px 9px; font-size: 0.8rem; }
   .brand__text { max-width: 150px; }
-  .cards3, .grid2 { grid-template-columns: 1fr; }
+  .cards3, .grid2 { grid-template-columns: minmax(0, 1fr); }
   .steps-row { grid-template-columns: repeat(2, 1fr); }
   .photo-strip { grid-template-columns: repeat(2, 1fr); }
-  .life__grid--3 { grid-template-columns: 1fr; }
+  .life__grid--3 { grid-template-columns: minmax(0, 1fr); }
   .gallery__grid--uniform { grid-template-columns: repeat(2, 1fr); }
-  .footer__grid { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: minmax(0, 1fr); }
   .hero__plane, .page-hero__plane { width: 120px; bottom: 90px; opacity: 0.6; }
   .hero__book { width: 84px; right: 0; bottom: -10%; }
   .deco { display: none; }
@@ -1285,7 +1310,7 @@ p {
 .contact__hours,
 .footer__hours { display: block; }
 @media (max-width: 960px) {
-  .founder__grid { grid-template-columns: 1fr; }
+  .founder__grid { grid-template-columns: minmax(0, 1fr); }
   .founder__media { max-width: 420px; margin: 0 auto; width: 100%; }
   .founder__book { display: none; }
 }
@@ -1328,12 +1353,12 @@ p {
 
 @media (max-width: 960px) {
   .hero { padding: 30px 0 160px; }
-  .hero__grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .hero__visual { max-width: 560px; margin: 0 auto; width: 100%; }
   .about__grid,
   .contact__grid,
-  .enrol__card { grid-template-columns: 1fr; gap: 40px; }
-  .cycles__grid { grid-template-columns: 1fr; }
+  .enrol__card { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .cycles__grid { grid-template-columns: minmax(0, 1fr); }
   .gallery__grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 170px; }
   .gallery__grid--mosaic .g-11 { grid-column: span 3; }
 }
@@ -1351,12 +1376,25 @@ p {
   .badge--b { right: 0; }
   .features__grid { grid-template-columns: repeat(2, 1fr); padding: 22px 6px; }
   .feature { border-right: 0; }
-  .life__grid { grid-template-columns: 1fr; }
+  .life__grid { grid-template-columns: minmax(0, 1fr); }
   .gallery__grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
   .gallery__grid--mosaic .g-7, .gallery__grid--mosaic .g-0, .gallery__grid--mosaic .g-11 { grid-column: span 2; }
-  .form__row { grid-template-columns: 1fr; }
+  .form__row { grid-template-columns: minmax(0, 1fr); }
   .about__media { padding: 0 20px 50px 0; }
-  .footer__grid { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: minmax(0, 1fr); }
   .lightbox { padding: 20px; }
   .lightbox__prev, .lightbox__next { top: auto; bottom: 20px; transform: none; }
+}
+
+/* Petits téléphones (360 px et moins) : l'en-tête tient dans l'écran */
+@media (max-width: 420px) {
+  .header__inner { gap: 10px; }
+  .brand { gap: 8px; flex-shrink: 1; min-width: 0; }
+  .brand img { width: 40px; height: 40px; flex-shrink: 0; }
+  .brand__text { min-width: 0; max-width: none; }
+  .brand__name { font-size: 0.95rem; }
+  .brand__tag { font-size: 0.58rem; letter-spacing: 0.1em; }
+  .header__tools { flex-shrink: 0; gap: 5px; }
+  .lang button { padding: 5px 7px; }
+  .burger { width: 42px; height: 42px; }
 }
